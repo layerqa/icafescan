@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>QR Scanner</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { 
+            background: #1c1c1c; color: white; 
+            display: flex; flex-direction: column; align-items: center; 
+            justify-content: center; height: 100vh; margin: 0; font-family: sans-serif;
+        }
+        .btn {
+            background: #248bcf; border: none; padding: 15px 30px;
+            color: white; border-radius: 12px; font-size: 18px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>iCafeCloud Scanner</h2>
+    <button class="btn" id="scan-btn">Нажми, чтобы сканировать</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        tg.showScanQrPopup({ text: "Сканируй QR на мониторе ПК" }, (result) => {
+            if (result) {
+                tg.sendData(result); // Отправляет данные боту
+                tg.close(); // Закрывает WebApp
+            }
+            return true;
+        });
+
+        document.getElementById('scan-btn').onclick = () => {
+            tg.showScanQrPopup({ text: "Сканируй QR на мониторе ПК" }, (result) => {
+                if (result) {
+                    tg.sendData(result); // Отправляет данные боту
+                    tg.close(); // Закрывает WebApp
+                }
+                return true;
+            });
+        };
+    </script>
+</body>
+</html>
